@@ -2,6 +2,7 @@
   "name": "windsurf-assistant",
   "version": "1.0.0",
   "description": "Windsurf Chat Assistant - External input queue with auto-send",
+  "author": "Your Name",
   "main": "dist/main/index.js",
   "scripts": {
     "dev": "concurrently \"npm run dev:main\" \"npm run dev:renderer\"",
@@ -9,7 +10,32 @@
     "dev:renderer": "vite",
     "build": "tsc -p tsconfig.main.json && vite build",
     "start": "electron .",
-    "preview": "npm run build && electron ."
+    "preview": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.windsurf.assistant",
+    "productName": "Windsurf Assistant",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": ["dmg", "zip"]
+    },
+    "files": [
+      "dist/**/*",
+      "automation/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "automation",
+        "to": "automation",
+        "filter": ["**/*", "!__pycache__/**", "!.venv/**"]
+      }
+    ],
+    "directories": {
+      "output": "release"
+    }
   },
   "dependencies": {
     "screenshot-desktop": "^1.15.0"
@@ -22,6 +48,7 @@
     "autoprefixer": "^10.4.16",
     "concurrently": "^8.2.2",
     "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
     "postcss": "^8.4.32",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
