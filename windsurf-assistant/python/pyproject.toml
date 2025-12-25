@@ -1,0 +1,13 @@
+[project]
+name = "windsurf-monitor"
+version = "0.1.0"
+description = "Monitor Windsurf chat completion"
+requires-python = ">=3.10"
+dependencies = [
+    "pyautogui>=0.9.54",
+    "pillow>=10.0.0",
+    "pyobjc-framework-ApplicationServices>=10.0",
+]
+
+[tool.uv]
+dev-dependencies = []
