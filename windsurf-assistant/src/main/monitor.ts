@@ -118,7 +118,7 @@ export class WindsurfMonitor extends EventEmitter {
   // Returns: true=generating, false=idle, null=unknown (can't detect)
   private async isGenerating(): Promise<boolean | null> {
     try {
-      const monitorDir = path.join(__dirname, '../../python');
+      const monitorDir = path.join(__dirname, '../../automation');
       const idArg = this.windowId ? `${this.windowId}` : '';
       const cmd = `uv run python check_state.py ${idArg}`;
       const { stdout, stderr } = await execAsync(cmd, { timeout: 5000, cwd: monitorDir });

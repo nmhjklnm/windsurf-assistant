@@ -22,7 +22,7 @@ cd windsurf-assistant && npm run start
 cd windsurf-assistant && npm run preview
 
 # Python environment (for testing scripts directly)
-cd windsurf-assistant/python && uv run python <script.py>
+cd windsurf-assistant/automation && uv run python <script.py>
 ```
 
 ## Architecture
@@ -38,7 +38,7 @@ cd windsurf-assistant/python && uv run python <script.py>
 
 - **App.tsx**: Single-file React component with all UI logic. Uses Tailwind CSS. Frameless window with custom title bar controls (pin, minimize, close). Queue items are draggable for reordering, double-click to edit
 
-### Python Scripts (`python/`)
+### Python Scripts (`automation/`)
 
 All scripts use macOS Accessibility APIs (pyobjc) and must run on macOS:
 
@@ -62,7 +62,7 @@ Two separate configs:
 
 ## Python Dependencies
 
-Managed with `uv` (not pip). Dependencies in `python/pyproject.toml`:
+Managed with `uv` (not pip). Dependencies in `automation/pyproject.toml`:
 - `pyobjc-framework-ApplicationServices`: macOS Accessibility API
 - `pyautogui`, `pillow`: Screen/input automation
 
